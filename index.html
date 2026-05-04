@@ -3,125 +3,172 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pepx | Social Links</title>
-    <!-- Importación de fuente estilo Minecraft -->
+    <title>Pepx | Premium Social</title>
+    <!-- Mantenemos la fuente pixelada -->
     <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
     <style>
-        /* Reset y Base */
+        :root {
+            --rgb-speed: 6s;
+        }
+
         * { 
-            margin: 0; 
-            padding: 0; 
-            box-sizing: border-box; 
-            /* Aplicamos la fuente pixelada a todo */
+            margin: 0; padding: 0; box-sizing: border-box; 
             font-family: 'VT323', monospace; 
         }
 
         body {
             display: flex; justify-content: center; align-items: center;
-            min-height: 100vh; color: white; overflow-x: hidden;
-            background: #000; 
+            min-height: 100vh; background: #080808; overflow: hidden;
+            color: white;
         }
 
-        /* Video de Fondo */
+        /* Video de Fondo con Blur para mayor enfoque en el centro */
         .video-background {
             position: fixed;
             top: 0; left: 0;
             width: 100%; height: 100%;
-            z-index: -1;
+            z-index: -2;
             object-fit: cover;
-            filter: brightness(30%) contrast(110%);
+            filter: brightness(40%) blur(2px);
         }
 
-        /* Contenedor con Estilo Minecraft UI y Efecto RGB */
+        /* Overlay para mejorar legibilidad */
+        .overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: radial-gradient(circle, transparent 20%, rgba(0,0,0,0.8) 100%);
+            z-index: -1;
+        }
+
+        /* Contenedor Premium Glassmorphism con borde RGB */
         .container {
-            width: 90%; max-width: 400px; text-align: center;
-            background: rgba(0, 0, 0, 0.85); /* Un poco más opaco para el efecto */
-            padding: 40px 25px; 
-            border: 4px solid #555; /* Borde tipo bloque */
-            box-shadow: 8px 8px 0px rgba(0,0,0,0.5); /* Sombra sólida */
-            animation: fadeIn 1s ease-out, rgb-glow 5s linear infinite; /* Añadida la animación RGB */
-            position: relative; /* Necesario para el efecto RGB */
+            width: 90%; max-width: 420px;
+            padding: 40px 30px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 20px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            /* El truco del borde RGB */
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            animation: container-entry 1s ease-out;
         }
 
-        /* Animación para el brillo RGB */
-        @keyframes rgb-glow {
-            0% { border-color: #555; box-shadow: 0 0 10px #ff0000, 8px 8px 0px rgba(0,0,0,0.5); }
-            16.6% { border-color: #555; box-shadow: 0 0 10px #ff00ff, 8px 8px 0px rgba(0,0,0,0.5); }
-            33.3% { border-color: #555; box-shadow: 0 0 10px #0000ff, 8px 8px 0px rgba(0,0,0,0.5); }
-            50% { border-color: #555; box-shadow: 0 0 10px #00ffff, 8px 8px 0px rgba(0,0,0,0.5); }
-            66.6% { border-color: #555; box-shadow: 0 0 10px #00ff00, 8px 8px 0px rgba(0,0,0,0.5); }
-            83.3% { border-color: #555; box-shadow: 0 0 10px #ffff00, 8px 8px 0px rgba(0,0,0,0.5); }
-            100% { border-color: #555; box-shadow: 0 0 10px #ff0000, 8px 8px 0px rgba(0,0,0,0.5); }
+        /* Pseudo-elemento para el resplandor RGB exterior */
+        .container::after {
+            content: '';
+            position: absolute;
+            top: -3px; left: -3px; right: -3px; bottom: -3px;
+            background: linear-gradient(45deg, #ff0000, #ff00ff, #0000ff, #00ffff, #00ff00, #ffff00, #ff0000);
+            background-size: 400%;
+            z-index: -1;
+            border-radius: 23px;
+            animation: rgb-move var(--rgb-speed) linear infinite;
+            filter: blur(15px);
+            opacity: 0.6;
         }
 
-        /* Foto de Perfil Pixeleada */
+        /* Foto de Perfil con Glow */
+        .profile-wrap {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
         .profile-img {
-            width: 120px; height: 120px; 
-            border: 4px solid #fff;
-            margin-bottom: 20px; object-fit: cover;
-            image-rendering: pixelated; /* Mejora el look si es una imagen pequeña */
-            transition: 0.3s;
+            width: 120px; height: 120px;
+            border-radius: 50%;
+            border: 3px solid white;
+            object-fit: cover;
+            image-rendering: auto; /* Para que se vea premium, no pixeleamos la foto */
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
-        .profile-img:hover { transform: scale(1.1); border-color: #53fc18; }
 
-        /* Estilo de Texto Minecraft */
+        .profile-wrap:hover .profile-img {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 0 30px rgba(255,255,255,0.4);
+        }
+
+        /* Textos */
         h1 { 
-            font-size: 3.5rem; 
+            font-size: 4rem; 
             text-transform: uppercase;
-            text-shadow: 4px 4px 0px #3f3f3f; 
-            margin-bottom: 0;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+            background: linear-gradient(to bottom, #fff 40%, #aaa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.5));
         }
         
         p { 
-            font-size: 1.5rem; 
-            color: #aaaaaa; 
-            margin-bottom: 25px;
-            text-shadow: 2px 2px 0px #000;
+            font-size: 1.6rem; 
+            color: rgba(255,255,255,0.7); 
+            margin-bottom: 30px;
+            letter-spacing: 1px;
         }
 
-        /* Contenedor de Links */
+        /* Links Estilo Moderno */
         .links-container { display: flex; flex-direction: column; gap: 15px; }
 
         .link-card {
-            background: #4a4a4a; /* Color base botones MC */
-            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px 25px;
             text-decoration: none; color: white; 
             font-size: 1.8rem;
-            display: flex; align-items: center; 
-            justify-content: center;
-            border: 3px solid #000;
-            box-shadow: inset -4px -4px 0px #222, inset 4px 4px 0px #888; /* Efecto 3D de botón */
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
             position: relative;
-            transition: all 0.1s;
+            overflow: hidden;
         }
 
         .social-icon {
-            width: 30px; height: 30px;
+            width: 25px; height: 25px;
             margin-right: 15px;
-            image-rendering: pixelated;
+            border-radius: 4px;
         }
 
-        /* Hover de botones estilo Minecraft Select */
+        /* Efectos Hover Individuales */
         .link-card:hover {
-            background: #7ca33d; /* Verde Minecraft al pasar el mouse */
-            border-color: #ffffff;
-            color: #fff;
-            transform: translateY(-2px);
+            transform: translateX(10px);
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.5);
         }
 
-        .instagram:hover { background: #e1306c; }
-        .tiktok:hover { background: #000; border-color: #00e1ff; }
-        .kick:hover { background: #53fc18; color: #000; }
+        .instagram:hover { box-shadow: -5px 0 15px #e1306c; }
+        .tiktok:hover { box-shadow: -5px 0 15px #00f2ea; }
+        .kick:hover { box-shadow: -5px 0 15px #53fc18; }
 
-        .link-card:active {
-            transform: translateY(2px);
-            box-shadow: inset 4px 4px 0px #222, inset -4px -4px 0px #888;
+        /* Animaciones */
+        @keyframes rgb-move {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
         }
 
-        /* Animación */
-        @keyframes fadeIn {
-            from { opacity: 0; transform: scale(0.9); }
-            to { opacity: 1; transform: scale(1); }
+        @keyframes container-entry {
+            from { opacity: 0; transform: translateY(30px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Brillo que recorre el botón al pasar el mouse */
+        .link-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+        .link-card:hover::before {
+            left: 100%;
         }
 
     </style>
@@ -131,12 +178,15 @@
     <video autoplay muted loop playsinline class="video-background">
         <source src="PinDown.io_@The_Honored1_1777515244.mp4" type="video/mp4">
     </video>
+    <div class="overlay"></div>
 
     <div class="container">
-        <img src="PERFILIMG.jpeg" alt="Pepx" class="profile-img">
+        <div class="profile-wrap">
+            <img src="PERFILIMG.jpeg" alt="Pepx" class="profile-img">
+        </div>
         
         <h1>Pepx</h1>
-        <p>Streaming & Contenido</p>
+        <p>Streaming & Content</p>
 
         <div class="links-container">
             <a href="https://www.instagram.com/pepx_0?igsh=OTdibzNvcnF2amhu&utm_source=qr" class="link-card instagram" target="_blank">
